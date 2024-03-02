@@ -1,5 +1,3 @@
-# Dev Blog: Building the Ultimate University Map
-
 Hey there, fellow developers and map enthusiasts! Welcome to the Dev Blog for University Map, where we're crafting the ultimate university map experience. If you're passionate about maps, user interfaces, and making information accessible, you're in the right place. Let's dive into what Project Uni is all about and how you can get involved.
 
 ## What is University Map?
@@ -90,4 +88,11 @@ In addition, when this webpage first loads, it will first load the Markers of al
 Here's the corresponding commit: [23fa274](https://github.com/university-map/university-map-nextjs/tree/23fa27484967616db8a8aa72c42f3a5e32fa209f).
 
 ![image2](https://github.com/university-map/university-map/assets/46962923/8e3fd05d-9bcc-426a-b00d-192511e9b782)
+
+After realizing that Ant Design's style didn't quite match the desired effect, I switched the UI to Mantine. Next, I added a vertical navbar on the left side of the screen. Inside the navbar, there's a language picker used to switch between languages with next-intl, and a link to the GitHub repository of this project. The setup for next-intl was done with reference to this easy-to-follow [tutorial](https://www.youtube.com/watch?v=pKolfZFW3gs).
+
+Here's the corresponding commit: [3bfe12a](https://github.com/university-map/university-map-nextjs/tree/3bfe12a2837eea427b7fc1e32b52fe4c094c191b).
+
+![image3](https://github.com/university-map/university-map/assets/46962923/1c9cb4d1-a1b8-4262-910d-a6c33910e97f)
+
 
