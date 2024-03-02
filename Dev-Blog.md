@@ -22,3 +22,72 @@ Firstly, I've only worked with Vue.js in my professional experience. However, du
 
 ![image1](https://github.com/university-map/university-map/assets/46962923/a91a19aa-cef6-48b0-82bf-c2b31868c824)
 
+Next, I incorporated Ant Design to create a fixed information panel on the left side. This panel is used to display university banners and information. I chose Ant Design as my UI framework for its robust documentation and easiness. With the university data described in YAML format, I can now dynamically populate the information panel with the university's information:
+
+```yaml
+# /public/universities/Taiwan/National Taiwan University/en.yml
+name: "National Cheng Kung University"
+address: "No.1, University Road, Tainan City 701, Taiwan (R.O.C)"
+locations:
+  - name: "Main Campus"
+    coordinates: [22.9987772261614, 120.21648234565666]
+  - name: "Guiren Campus"
+    coordinates: [22.93788805281445, 120.27485576268575]
+acronyms: ["NCKU"]
+banner: "https://web.ncku.edu.tw/var/file/0/1000/img/495849468.jpg"
+introduction: >-
+  National Cheng Kung University was originally established under Japanese colonial government in January 1931 as the Tainan Technical College.
+  It was upgraded to a provincial university in 1956 as Provincial Cheng Kung University, named after Koxinga, a Chinese military leader who drove the Dutch East India Company from Taiwan and founded the Kingdom of Tungning.
+  In 1971, the university became a national university and was renamed to National Cheng Kung University.
+gallery:
+  [
+    "https://web.ncku.edu.tw/var/file/0/1000/img/2638/541084137.jpg",
+    "https://web.ncku.edu.tw/var/file/0/1000/img/495849468.jpg",
+    "https://web.ncku.edu.tw/var/file/0/1000/img/0111_Sel-044.jpg",
+  ]
+```
+
+In addition, when this webpage first loads, it will first load the Markers of all universities through a `locations.json`:
+
+```json
+[
+  {
+    "name": "National Cheng Kung University",
+    "country": "Taiwan",
+    "location": [
+      {
+        "name": "Main Campus",
+        "coordinates": [
+          22.9987772261614,
+          120.21648234565666
+        ]
+      },
+      {
+        "name": "Guiren Campus",
+        "coordinates": [
+          22.93788805281445,
+          120.27485576268575
+        ]
+      }
+    ]
+  },
+  {
+    "name": "National Taiwan University",
+    "country": "Taiwan",
+    "location": [
+      {
+        "name": "Main Campus",
+        "coordinates": [
+          25.017491194856326,
+          121.53968742646664
+        ]
+      }
+    ]
+  }
+]
+```
+
+Here's the corresponding commit: [23fa274](https://github.com/university-map/university-map-nextjs/tree/23fa27484967616db8a8aa72c42f3a5e32fa209f).
+
+![image2](https://github.com/university-map/university-map/assets/46962923/8e3fd05d-9bcc-426a-b00d-192511e9b782)
+
