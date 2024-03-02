@@ -95,4 +95,6 @@ Here's the corresponding commit: [3bfe12a](https://github.com/university-map/uni
 
 ![image3](https://github.com/university-map/university-map/assets/46962923/1c9cb4d1-a1b8-4262-910d-a6c33910e97f)
 
+At this point, I believed that the development had reached a milestone, and I was ready to deploy it to GitHub Pages. However, I encountered a critical issue: after the project was built, it wasn't simply a static website. The problem arose from the dynamic routing structure, such as /:lang/university/:country/:university, causing the browser to send requests to GitHub Pages' web server each time a route was switched. Additionally, some Next.js functionalities or middleware might require backend processing. As a solution, I decided to rewrite the entire project using Vite + ReactJS. I replaced next-intl with i18next and implemented a hash router. Finally, after these changes, my website could be successfully deployed on GitHub Pages.
+
 
