@@ -136,6 +136,3 @@ With the project reaching the first milestone, the journey is far from over. Her
 That's it for now, folks. Thank you for reading! 
 
 [Star University Map on GitHub](https://github.com/university-map/university-map). 🌍🎓🚀
-
-
-
