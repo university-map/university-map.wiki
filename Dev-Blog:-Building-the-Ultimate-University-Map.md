@@ -95,6 +95,47 @@ Here's the corresponding commit: [3bfe12a](https://github.com/university-map/uni
 
 ![image3](https://github.com/university-map/university-map/assets/46962923/1c9cb4d1-a1b8-4262-910d-a6c33910e97f)
 
-At this point, I believed that the development had reached a milestone, and I was ready to deploy it to GitHub Pages. However, I encountered a critical issue: after the project was built, it wasn't simply a static website. The problem arose from the dynamic routing structure, such as /:lang/university/:country/:university, causing the browser to send requests to GitHub Pages' web server each time a route was switched. Additionally, some Next.js functionalities or middleware might require backend processing. As a solution, I decided to rewrite the entire project using Vite + ReactJS. I replaced next-intl with i18next and implemented a hash router. Finally, after these changes, my website could be successfully deployed on GitHub Pages.
+At this point, I believed that the development had reached a milestone, and I was ready to deploy it to GitHub Pages. However, I encountered a critical issue: after the project was built, it wasn't simply a static website. The problem arose from the dynamic routing structure, such as `/:lang/university/:country/:university`, causing the browser to send requests to GitHub Pages' web server each time a route was switched. Additionally, some Next.js functionalities or middleware might require backend processing. As a solution, I decided to rewrite the entire project using Vite + ReactJS. I replaced next-intl with i18next and implemented a hash router. Finally, after these changes, my website could be successfully deployed on GitHub Pages.
+
+Next, I utilized id_ed25519 as the deploy key for the GitHub Pages repository. The GitHub workflow performed the deployment using the following script:
+
+```bash
+echo "$BOT_PRIVATE_SSH_KEY" > id_ed25519
+chmod 600 id_ed25519
+ssh-add id_ed25519
+
+# Copy the built files to the GitHub Pages repository
+export SITE_HOME="$HOME/site"
+git clone --quiet --depth 1 "git@github.com:university-map/university-map.github.io.git" "$SITE_HOME"
+cp -rf dist/* "$SITE_HOME"
+
+# Check if there are changes to commit and deploy
+cd "$SITE_HOME"
+if [[ -n $(git status -s) ]]; then
+  git add -A
+  git commit -m "[GitHub Actions] Deploy university-map/university-map@$GITHUB_SHA"
+  git push -q
+  echo "Finished Deployment"
+else
+  echo "No changes to deploy. Exiting with status 0."
+  exit 0
+fi
+```
+
+Finally, I added a search bar allowing users to search for keywords from a drop-down list or through commonly used acronyms such as "CMU" to find schools. Here's the corresponding commit: [88b1bb4](https://github.com/university-map/university-map/tree/88b1bb4959f8cd6ab5d7894c5ed1dd1d034ceee2).
+
+![image4](https://github.com/university-map/university-map/assets/46962923/54dfdaa2-f874-47a0-a6af-f1ec2afd1b4b)
+
+## What's Next?
+
+With the project reaching the first milestone, the journey is far from over. Here are some exciting next steps I'm considering:
+- Expanding the database to include more universities and detailed information such as yearly rankings, colleges, and living and employment environments.
+- Integrating social sharing options such as share and embedded HTML.
+- Improve mobile device display.
+
+That's it for now, folks. Thank you for reading! 
+
+[Star University Map on GitHub](https://github.com/university-map/university-map). 🌍🎓🚀
+
 
 
